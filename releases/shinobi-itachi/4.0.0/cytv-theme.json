@@ -55,7 +55,7 @@
   },
   "source": {
     "repository": "https://github.com/Chrisstilez/tv-theme-shinobi",
-    "commit": "ec1ce886c5a63f09ca13a08b267400a73f693d97"
+    "commit": "86fbafd0c4b15f7a79b21ade2acf163453e0feac"
   },
   "requires": {
     "minimumHomeVersion": "1.7.0",
