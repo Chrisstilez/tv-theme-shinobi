@@ -1,40 +1,26 @@
 {
   "schemaVersion": 1,
   "themeApiVersion": 1,
-  "id": "github:chrisstilez/tv-theme-shinobi:shinobi-sasuke",
-  "title": "Shinobi \u00b7 Chidori",
-  "description": "Sasuke. A cold carousel, a hard one-pixel edge, no glow. It snaps.",
+  "id": "github:chrisstilez/tv-theme-shinobi:shinobi-itachi",
+  "title": "Shinobi \u00b7 Genjutsu",
+  "description": "Itachi. Five crimson scenes dissolving on black. Focus recedes rather than lights.",
   "author": {
     "name": "Chrisstilez",
     "url": "https://github.com/Chrisstilez"
   },
-  "themeVersion": "3.0.0",
+  "themeVersion": "4.0.0",
   "layout": {
     "preset": "scenic-grid",
     "columns": 5,
     "spacingScale": 1,
     "textScale": 1,
     "focusScale": 1.1,
-    "allowColumnOverride": false,
-    "ribbon": {
-      "left": 112,
-      "right": 112,
-      "bottom": 112,
-      "cardHeight": 132,
-      "gap": 20,
-      "skewDeg": -8,
-      "focusLift": 0,
-      "iconScale": 0.8,
-      "shortcuts": "header",
-      "edgeNavigation": "wrap",
-      "labels": "focused-above",
-      "showClock": true
-    }
+    "allowColumnOverride": false
   },
   "defaults": {
     "wallpaperAssetId": "wallpaper",
-    "dim": 0.08,
-    "accent": "#A8DBFF"
+    "dim": 0.0,
+    "accent": "#A3132A"
   },
   "assets": [
     {
@@ -43,8 +29,8 @@
       "width": 1920,
       "height": 1080,
       "path": "assets/wallpaper.jpg",
-      "size": 148845,
-      "sha256": "e357b31a10fad71f5bd5f82f7e1fba3bc49f6f7ac331200d94efd2ff7f606aef"
+      "size": 328203,
+      "sha256": "15a642142c4f05024f4fb7ad3aa34b2144e9f88791c0e4edca85681d11dd986f"
     },
     {
       "id": "preview",
@@ -52,15 +38,15 @@
       "width": 960,
       "height": 540,
       "path": "assets/preview.jpg",
-      "size": 50285,
-      "sha256": "37eac98607c56df3c915114a520f1ba32c54ddc0f5d3b7cda25ff7cfc49e36e0"
+      "size": 94139,
+      "sha256": "fb92791ff0aff8e33deeab7f397619c81314256abc37ba00316129887873e411"
     }
   ],
   "previewAssetId": "preview",
   "rules": {
     "path": "rules.json",
-    "size": 15504,
-    "sha256": "bef6027ce0bc0f303d62b7b04153b279c667203f404eb9e0f131338556162aa3"
+    "size": 15498,
+    "sha256": "4267363dd900340e5e7f371eac8be63e21773ec58339d8bc4571f25c5f9e0bea"
   },
   "license": {
     "identifier": "LicenseRef-Personal-Fan-Theme",
@@ -69,12 +55,11 @@
   },
   "source": {
     "repository": "https://github.com/Chrisstilez/tv-theme-shinobi",
-    "commit": "48b41adbb3047479b292e0d189133c73b2bf49d2"
+    "commit": "ec1ce886c5a63f09ca13a08b267400a73f693d97"
   },
   "requires": {
     "minimumHomeVersion": "1.7.0",
     "capabilities": [
-      "ribbon-layout-v1",
       "modern-icon-css-v1",
       "video-wallpaper-v1"
     ]
@@ -94,13 +79,13 @@
   "wallpaperVideo": {
     "variants": [
       {
-        "quality": "4k",
+        "quality": "1080p",
         "mediaType": "video/mp4",
-        "width": 3840,
-        "height": 2160,
-        "path": "assets/wallpaper-4k.mp4",
-        "size": 10996277,
-        "sha256": "679415fe2202add1667b920e1e3142f1de6737af942470e7a6bf9f311777ed50"
+        "width": 1920,
+        "height": 1080,
+        "path": "assets/wallpaper-1080p.mp4",
+        "size": 3543445,
+        "sha256": "f901225a8b561296bf1d11d6124ceb6ce87791a05f2ed0ea7bf9799141428036"
       }
     ]
   }

@@ -1,40 +1,27 @@
 {
   "schemaVersion": 1,
   "themeApiVersion": 1,
-  "id": "github:chrisstilez/tv-theme-shinobi:shinobi-kakashi",
-  "title": "Shinobi \u00b7 Raikiri",
-  "description": "Kakashi. A cool carousel, wide spacing, a single cyan cut under the focus.",
+  "id": "github:chrisstilez/tv-theme-shinobi:shinobi-itachi-classic",
+  "title": "Shinobi \u00b7 Genjutsu (Classic)",
+  "description": "The Itachi carousel, with the launcher's own glide and card-zoom motion instead of floating marks.",
   "author": {
     "name": "Chrisstilez",
     "url": "https://github.com/Chrisstilez"
   },
-  "themeVersion": "3.0.0",
+  "themeVersion": "4.0.0",
   "layout": {
-    "preset": "scenic-grid",
+    "preset": "dock-grid",
     "columns": 5,
     "spacingScale": 1,
     "textScale": 1,
     "focusScale": 1.1,
     "allowColumnOverride": false,
-    "ribbon": {
-      "left": 112,
-      "right": 112,
-      "bottom": 88,
-      "cardHeight": 128,
-      "gap": 30,
-      "skewDeg": 0,
-      "focusLift": 6,
-      "iconScale": 0.72,
-      "shortcuts": "header",
-      "edgeNavigation": "wrap",
-      "labels": "focused-above",
-      "showClock": true
-    }
+    "motion": "classic"
   },
   "defaults": {
     "wallpaperAssetId": "wallpaper",
-    "dim": 0.14,
-    "accent": "#5FE3F0"
+    "dim": 0.0,
+    "accent": "#A3132A"
   },
   "assets": [
     {
@@ -43,8 +30,8 @@
       "width": 1920,
       "height": 1080,
       "path": "assets/wallpaper.jpg",
-      "size": 169741,
-      "sha256": "b3d8346c938421011eaf71419cf267d75f68113f189cf4609310570ecb0e415a"
+      "size": 328203,
+      "sha256": "15a642142c4f05024f4fb7ad3aa34b2144e9f88791c0e4edca85681d11dd986f"
     },
     {
       "id": "preview",
@@ -52,15 +39,15 @@
       "width": 960,
       "height": 540,
       "path": "assets/preview.jpg",
-      "size": 59124,
-      "sha256": "eaff51fb58fb9e960b39d518ff28842691589d632d58ab9a0cd00322dd621fa7"
+      "size": 94139,
+      "sha256": "fb92791ff0aff8e33deeab7f397619c81314256abc37ba00316129887873e411"
     }
   ],
   "previewAssetId": "preview",
   "rules": {
     "path": "rules.json",
-    "size": 15485,
-    "sha256": "a3f8b874784f94ef2f5b855c3d20eaf06f9d788295cc6641dc3ee4021cd89c28"
+    "size": 14412,
+    "sha256": "b2b8d517f1aa89957ec6c416bf553237ce4bddb3d4e925a63faf401394324031"
   },
   "license": {
     "identifier": "LicenseRef-Personal-Fan-Theme",
@@ -69,12 +56,12 @@
   },
   "source": {
     "repository": "https://github.com/Chrisstilez/tv-theme-shinobi",
-    "commit": "48b41adbb3047479b292e0d189133c73b2bf49d2"
+    "commit": "ec1ce886c5a63f09ca13a08b267400a73f693d97"
   },
   "requires": {
     "minimumHomeVersion": "1.7.0",
     "capabilities": [
-      "ribbon-layout-v1",
+      "classic-motion-v1",
       "modern-icon-css-v1",
       "video-wallpaper-v1"
     ]
@@ -94,13 +81,13 @@
   "wallpaperVideo": {
     "variants": [
       {
-        "quality": "4k",
+        "quality": "1080p",
         "mediaType": "video/mp4",
-        "width": 3840,
-        "height": 2160,
-        "path": "assets/wallpaper-4k.mp4",
-        "size": 11118226,
-        "sha256": "ae1d518d2c787713eb2ef2593ef4b5fefdef996fbfe2f85a16ce39490a42283c"
+        "width": 1920,
+        "height": 1080,
+        "path": "assets/wallpaper-1080p.mp4",
+        "size": 3543445,
+        "sha256": "f901225a8b561296bf1d11d6124ceb6ce87791a05f2ed0ea7bf9799141428036"
       }
     ]
   }

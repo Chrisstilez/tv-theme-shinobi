@@ -11,7 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ART  = os.path.join(HERE, "final")
 REPO = os.path.join(HERE, "repo")
 OWNER, REPONAME = "Chrisstilez", "tv-theme-shinobi"
-VERSION = "3.0.0"
+VERSION = "4.0.0"
 
 # ---------------------------------------------------------------- encoders
 def rgba(r, g, b, a=1.0):   return {"type": "color", "rgba": [r, g, b, a]}
@@ -330,11 +330,14 @@ THEMES = [
 
 # Each theme ships a 20s seamless loop as the living wallpaper, with the
 # still as the fallback the launcher shows before the video is verified.
+# 1080p, not 4K. The launcher gives a theme 60 seconds TOTAL to download its
+# whole package; an 11.5 MB 4K loop needed ~1.6 Mbps sustained and timed out.
+# ~3.6 MB needs about 480 kbps, roughly a sevenfold margin.
 VIDEO = {
-    "shinobi-naruto":  ("naruto-carousel-4k.mp4",  "4k", 3840, 2160),
-    "shinobi-sasuke":  ("sasuke-carousel-4k.mp4",  "4k", 3840, 2160),
-    "shinobi-kakashi": ("kakashi-carousel-4k.mp4", "4k", 3840, 2160),
-    "shinobi-itachi":  ("itachi-carousel-4k.mp4",  "4k", 3840, 2160),
+    "shinobi-naruto":  ("naruto-carousel-1080p.mp4",  "1080p", 1920, 1080),
+    "shinobi-sasuke":  ("sasuke-carousel-1080p.mp4",  "1080p", 1920, 1080),
+    "shinobi-kakashi": ("kakashi-carousel-1080p.mp4", "1080p", 1920, 1080),
+    "shinobi-itachi":  ("itachi-carousel-1080p.mp4",  "1080p", 1920, 1080),
 }
 for _t in THEMES:
     _v = VIDEO.get(_t["slug"])
@@ -351,7 +354,7 @@ _classic.update(
     blurb="The Itachi carousel, with the launcher's own glide and card-zoom "
           "motion instead of floating marks.",
     classic=True, use_ribbon=False, ribbon=None,
-    video=dict(file="itachi-carousel-4k.mp4", quality="4k", w=3840, h=2160))
+    video=dict(file="itachi-carousel-1080p.mp4", quality="1080p", w=1920, h=1080))
 THEMES.append(_classic)
 
 # ---------------------------------------------------------------- validation
@@ -663,13 +666,22 @@ def main():
                            "themeVersion": VERSION, "path": rel_path,
                            "sha256": sha256(os.path.join(d, "cytv-theme.json"))})
 
+        pkgtotal = (tot + os.path.getsize(rp)
+                    + sum(d_["size"] for d_ in desc["documents"])
+                    + (desc["wallpaperVideo"]["variants"][0]["size"] if vid else 0))
+        # 60s total budget; refuse anything that would need an unreasonable rate
+        if pkgtotal * 8 / 60 / 1000 > 900:
+            errs.append(f"package {pkgtotal:,}B needs "
+                        f"{pkgtotal*8/60/1000:.0f} kbps to beat the 60s download "
+                        "budget; keep it under 900 kbps")
         flag = "OK " if not errs else "ERR"
         print(f"{flag} {slug:17} rules={len(rules_doc['rules']):3} "
               f"decls={sum(len(r['declarations']) for r in rules_doc['rules']):4} "
               f"bundle={os.path.getsize(rp):6}B desc={len(blob):5}B "
               f"assets={tot:7}B "
               f"{'classic' if t.get('classic') else ('ribbon ' if t['use_ribbon'] else 'scenic ')} "
-              f"video={(desc['wallpaperVideo']['variants'][0]['size'] if vid else 0):>9,}B")
+              f"video={(desc['wallpaperVideo']['variants'][0]['size'] if vid else 0):>9,}B "
+              f"pkg={pkgtotal/1048576:4.1f}MiB needs {pkgtotal*8/60/1000:4.0f}kbps/60s")
         for e in errs:
             problems += 1
             print(f"      ! {e}")

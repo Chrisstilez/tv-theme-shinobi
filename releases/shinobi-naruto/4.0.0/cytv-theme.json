@@ -8,7 +8,7 @@
     "name": "Chrisstilez",
     "url": "https://github.com/Chrisstilez"
   },
-  "themeVersion": "3.0.0",
+  "themeVersion": "4.0.0",
   "layout": {
     "preset": "scenic-grid",
     "columns": 5,
@@ -69,7 +69,7 @@
   },
   "source": {
     "repository": "https://github.com/Chrisstilez/tv-theme-shinobi",
-    "commit": "48b41adbb3047479b292e0d189133c73b2bf49d2"
+    "commit": "ec1ce886c5a63f09ca13a08b267400a73f693d97"
   },
   "requires": {
     "minimumHomeVersion": "1.7.0",
@@ -94,13 +94,13 @@
   "wallpaperVideo": {
     "variants": [
       {
-        "quality": "4k",
+        "quality": "1080p",
         "mediaType": "video/mp4",
-        "width": 3840,
-        "height": 2160,
-        "path": "assets/wallpaper-4k.mp4",
-        "size": 11175495,
-        "sha256": "5a1b3df6d09712c786a2b4fbbf25a84660165856a914e7307f995101378ed586"
+        "width": 1920,
+        "height": 1080,
+        "path": "assets/wallpaper-1080p.mp4",
+        "size": 3600062,
+        "sha256": "16591cecf0ea52949061856b79e8ff9fc7fda4a459673bf21df4ed911c0834ad"
       }
     ]
   }

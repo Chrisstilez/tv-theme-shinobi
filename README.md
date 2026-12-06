@@ -30,7 +30,7 @@ To install one on its own, the launcher requires a **commit-pinned** raw
 URL — a 40-character commit SHA, never a branch name like `main`:
 
 ```
-https://raw.githubusercontent.com/Chrisstilez/tv-theme-shinobi/<40-char-commit-sha>/releases/<variant>/3.0.0/cytv-theme.json
+https://raw.githubusercontent.com/Chrisstilez/tv-theme-shinobi/<40-char-commit-sha>/releases/<variant>/4.0.0/cytv-theme.json
 ```
 
 Variants: `shinobi-naruto`, `shinobi-sasuke`, `shinobi-itachi`,
@@ -38,10 +38,17 @@ Variants: `shinobi-naruto`, `shinobi-sasuke`, `shinobi-itachi`,
 
 ## Notes
 
-* **Stills are 1920×1080, video is 4K.** Some webOS builds reject
-  3840×2160 *still* images with `Theme image dimensions mismatch` while
-  accepting 4K video happily. Every carousel is encoded at 4K because that
-  carries a 12 MiB budget rather than 4 MiB, and dissolves are expensive.
+* **Everything is 1920×1080, and that is a download decision, not a
+  quality one.** The launcher gives a theme **60 seconds in total** to fetch
+  its whole package (`readFile` fails with `Theme download timed out` once
+  `Date.now() - started > 60000`). The earlier 4K carousels were ~11.5 MB
+  and needed about 1.6 Mbps sustained from GitHub to the TV for the entire
+  window — which timed out in practice. At ~3.6 MB a theme needs roughly
+  480 kbps, about a sevenfold margin. The builder now refuses any package
+  that would need more than 900 kbps.
+* Separately, some webOS builds reject 3840×2160 *still* images with
+  `Theme image dimensions mismatch` while accepting 4K video, so stills are
+  1080p regardless.
 * **The loops are seamless by construction.** The chain runs
   `img1 → img2 → … → imgN → img1`, and the output is cut at the exact frame
   the final dissolve completes, so playback restarts on a clean `img1` and
