@@ -14,16 +14,23 @@ wallpaper, and names only the focused app.
 
 ## Install
 
-In Clean Your TV: **Themes → Add from URL**, then paste one of these.
+In Clean Your TV: **Themes → Add from URL**, and paste the repository URL.
+It resolves the current commit itself and offers all four:
 
 ```
-https://raw.githubusercontent.com/Chrisstilez/tv-theme-shinobi/main/releases/shinobi-naruto/1.0.0/cytv-theme.json
-https://raw.githubusercontent.com/Chrisstilez/tv-theme-shinobi/main/releases/shinobi-sasuke/1.0.0/cytv-theme.json
-https://raw.githubusercontent.com/Chrisstilez/tv-theme-shinobi/main/releases/shinobi-itachi/1.0.0/cytv-theme.json
-https://raw.githubusercontent.com/Chrisstilez/tv-theme-shinobi/main/releases/shinobi-kakashi/1.0.0/cytv-theme.json
+https://github.com/Chrisstilez/tv-theme-shinobi
 ```
 
-All four install side by side, so you can switch between them on the TV.
+To install one variant on its own, the launcher requires a **commit-pinned**
+raw URL — a 40-character commit SHA, never a branch name like `main`:
+
+```
+https://raw.githubusercontent.com/Chrisstilez/tv-theme-shinobi/<40-char-commit-sha>/releases/<variant>/1.0.0/cytv-theme.json
+```
+
+Variants are `shinobi-naruto`, `shinobi-sasuke`, `shinobi-itachi`,
+`shinobi-kakashi`. All four install side by side, so you can switch between
+them on the TV.
 
 ## Notes
 

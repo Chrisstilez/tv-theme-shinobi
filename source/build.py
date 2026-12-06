@@ -535,12 +535,12 @@ def main():
         with open(os.path.join(d, "cytv-theme.json"), "w") as f:
             f.write(blob + "\n")
 
-        base = (f"https://raw.githubusercontent.com/{OWNER}/{REPONAME}/main/"
-                f"releases/{slug}/{VERSION}/cytv-theme.json")
+        # Collection entries carry exactly the five keys the launcher's
+        # validateCollection() accepts; path is relative to this file.
+        rel_path = f"releases/{slug}/{VERSION}/cytv-theme.json"
         collection.append({"id": desc["id"], "title": t["title"],
-                           "description": t["blurb"], "themeVersion": VERSION,
-                           "url": base, "previewUrl": base.replace(
-                               "cytv-theme.json", "assets/preview.jpg")})
+                           "themeVersion": VERSION, "path": rel_path,
+                           "sha256": sha256(os.path.join(d, "cytv-theme.json"))})
 
         flag = "OK " if not errs else "ERR"
         print(f"{flag} {slug:17} rules={len(rules_doc['rules']):3} "
@@ -552,10 +552,8 @@ def main():
             print(f"      ! {e}")
 
     with open(os.path.join(REPO, "cytv-themes.json"), "w") as f:
-        json.dump({"schemaVersion": 1, "title": "Shinobi",
-                   "description": "Four dark Clean Your TV themes. One layout "
-                                  "language, four temperaments.",
-                   "author": {"name": OWNER, "url": f"https://github.com/{OWNER}"},
+        json.dump({"schemaVersion": 1,
+                   "repository": f"https://github.com/{OWNER}/{REPONAME}",
                    "themes": collection}, f, indent=2)
         f.write("\n")
 
