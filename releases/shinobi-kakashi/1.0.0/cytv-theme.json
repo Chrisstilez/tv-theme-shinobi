@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "themeApiVersion": 1,
+  "id": "github:chrisstilez/tv-theme-shinobi:shinobi-kakashi",
+  "title": "Shinobi \u00b7 Raikiri",
+  "description": "Kakashi. Slate and fog, wide spacing, a single cyan cut under the focus.",
+  "author": {
+    "name": "Chrisstilez",
+    "url": "https://github.com/Chrisstilez"
+  },
+  "themeVersion": "1.0.0",
+  "layout": {
+    "preset": "scenic-grid",
+    "columns": 5,
+    "spacingScale": 1,
+    "textScale": 1,
+    "focusScale": 1.1,
+    "allowColumnOverride": false,
+    "ribbon": {
+      "left": 112,
+      "right": 112,
+      "bottom": 88,
+      "cardHeight": 128,
+      "gap": 30,
+      "skewDeg": 0,
+      "focusLift": 6,
+      "iconScale": 0.72,
+      "shortcuts": "header",
+      "edgeNavigation": "wrap",
+      "labels": "focused-above",
+      "showClock": true
+    }
+  },
+  "defaults": {
+    "wallpaperAssetId": "wallpaper",
+    "dim": 0.14,
+    "accent": "#5FE3F0"
+  },
+  "assets": [
+    {
+      "id": "wallpaper",
+      "mediaType": "image/jpeg",
+      "width": 1920,
+      "height": 1080,
+      "path": "assets/wallpaper.jpg",
+      "size": 164393,
+      "sha256": "1b3ba4e0ac7543410e3a2256b5cf03749195e5970bdff701bbfafa1590f627f2"
+    },
+    {
+      "id": "preview",
+      "mediaType": "image/jpeg",
+      "width": 960,
+      "height": 540,
+      "path": "assets/preview.jpg",
+      "size": 27079,
+      "sha256": "ad332b9ff1877054f20eac8de689f6447372a9e26afb49c37f52158a338dd04e"
+    }
+  ],
+  "previewAssetId": "preview",
+  "rules": {
+    "path": "rules.json",
+    "size": 15485,
+    "sha256": "a3f8b874784f94ef2f5b855c3d20eaf06f9d788295cc6641dc3ee4021cd89c28"
+  },
+  "license": {
+    "identifier": "CC-BY-SA-4.0",
+    "textPath": "LICENSE.txt",
+    "creditsPath": "CREDITS.txt"
+  },
+  "source": {
+    "repository": "https://github.com/Chrisstilez/tv-theme-shinobi"
+  },
+  "requires": {
+    "minimumHomeVersion": "1.7.0",
+    "capabilities": [
+      "ribbon-layout-v1",
+      "modern-icon-css-v1"
+    ]
+  },
+  "documents": [
+    {
+      "path": "LICENSE.txt",
+      "size": 593,
+      "sha256": "db88c75260605c7790b4775bec59c6813838ea84f85bb72a654b4f4ee612e356"
+    },
+    {
+      "path": "CREDITS.txt",
+      "size": 1599,
+      "sha256": "3f452fa3f78feb828895db7826b9b3f0a03b10006d2d3b41cf938574adb2ed4c"
+    }
+  ]
+}

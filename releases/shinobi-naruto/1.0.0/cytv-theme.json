@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "themeApiVersion": 1,
+  "id": "github:chrisstilez/tv-theme-shinobi:shinobi-naruto",
+  "title": "Shinobi \u00b7 Kurama",
+  "description": "Naruto. Ember light from below, warm marks, a focus that flares.",
+  "author": {
+    "name": "Chrisstilez",
+    "url": "https://github.com/Chrisstilez"
+  },
+  "themeVersion": "1.0.0",
+  "layout": {
+    "preset": "scenic-grid",
+    "columns": 5,
+    "spacingScale": 1,
+    "textScale": 1,
+    "focusScale": 1.1,
+    "allowColumnOverride": false,
+    "ribbon": {
+      "left": 112,
+      "right": 112,
+      "bottom": 104,
+      "cardHeight": 140,
+      "gap": 26,
+      "skewDeg": 0,
+      "focusLift": 12,
+      "iconScale": 0.78,
+      "shortcuts": "header",
+      "edgeNavigation": "wrap",
+      "labels": "focused-above",
+      "showClock": true
+    }
+  },
+  "defaults": {
+    "wallpaperAssetId": "wallpaper",
+    "dim": 0.1,
+    "accent": "#FF9622"
+  },
+  "assets": [
+    {
+      "id": "wallpaper",
+      "mediaType": "image/jpeg",
+      "width": 1920,
+      "height": 1080,
+      "path": "assets/wallpaper.jpg",
+      "size": 65961,
+      "sha256": "36a3c68fadcc9f5a8fa0545b0ee8c352044cd2094123c56f9d1ca39827027dd2"
+    },
+    {
+      "id": "preview",
+      "mediaType": "image/jpeg",
+      "width": 960,
+      "height": 540,
+      "path": "assets/preview.jpg",
+      "size": 19848,
+      "sha256": "47c8d41b693091e33c87be68ef5c735b504351b0f7a0cae0efafe95e5eb796be"
+    }
+  ],
+  "previewAssetId": "preview",
+  "rules": {
+    "path": "rules.json",
+    "size": 15537,
+    "sha256": "4ce2bd475f0c50edfd8c0abf19377adb209306dbaeb07a82c107f1f5a4ed94e1"
+  },
+  "license": {
+    "identifier": "CC-BY-SA-4.0",
+    "textPath": "LICENSE.txt",
+    "creditsPath": "CREDITS.txt"
+  },
+  "source": {
+    "repository": "https://github.com/Chrisstilez/tv-theme-shinobi"
+  },
+  "requires": {
+    "minimumHomeVersion": "1.7.0",
+    "capabilities": [
+      "ribbon-layout-v1",
+      "modern-icon-css-v1"
+    ]
+  },
+  "documents": [
+    {
+      "path": "LICENSE.txt",
+      "size": 593,
+      "sha256": "db88c75260605c7790b4775bec59c6813838ea84f85bb72a654b4f4ee612e356"
+    },
+    {
+      "path": "CREDITS.txt",
+      "size": 1599,
+      "sha256": "3f452fa3f78feb828895db7826b9b3f0a03b10006d2d3b41cf938574adb2ed4c"
+    }
+  ]
+}

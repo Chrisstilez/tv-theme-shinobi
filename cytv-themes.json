@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "title": "Shinobi",
+  "description": "Four dark Clean Your TV themes. One layout language, four temperaments.",
+  "author": {
+    "name": "Chrisstilez",
+    "url": "https://github.com/Chrisstilez"
+  },
+  "themes": [
+    {
+      "id": "github:chrisstilez/tv-theme-shinobi:shinobi-naruto",
+      "title": "Shinobi \u00b7 Kurama",
+      "description": "Naruto. Ember light from below, warm marks, a focus that flares.",
+      "themeVersion": "1.0.0",
+      "url": "https://raw.githubusercontent.com/Chrisstilez/tv-theme-shinobi/main/releases/shinobi-naruto/1.0.0/cytv-theme.json",
+      "previewUrl": "https://raw.githubusercontent.com/Chrisstilez/tv-theme-shinobi/main/releases/shinobi-naruto/1.0.0/assets/preview.jpg"
+    },
+    {
+      "id": "github:chrisstilez/tv-theme-shinobi:shinobi-sasuke",
+      "title": "Shinobi \u00b7 Chidori",
+      "description": "Sasuke. Cold violet dark, a hard one-pixel edge, no glow. It snaps.",
+      "themeVersion": "1.0.0",
+      "url": "https://raw.githubusercontent.com/Chrisstilez/tv-theme-shinobi/main/releases/shinobi-sasuke/1.0.0/cytv-theme.json",
+      "previewUrl": "https://raw.githubusercontent.com/Chrisstilez/tv-theme-shinobi/main/releases/shinobi-sasuke/1.0.0/assets/preview.jpg"
+    },
+    {
+      "id": "github:chrisstilez/tv-theme-shinobi:shinobi-itachi",
+      "title": "Shinobi \u00b7 Genjutsu",
+      "description": "Itachi. Crimson haze on black. Focus is marked by everything else receding.",
+      "themeVersion": "1.0.0",
+      "url": "https://raw.githubusercontent.com/Chrisstilez/tv-theme-shinobi/main/releases/shinobi-itachi/1.0.0/cytv-theme.json",
+      "previewUrl": "https://raw.githubusercontent.com/Chrisstilez/tv-theme-shinobi/main/releases/shinobi-itachi/1.0.0/assets/preview.jpg"
+    },
+    {
+      "id": "github:chrisstilez/tv-theme-shinobi:shinobi-kakashi",
+      "title": "Shinobi \u00b7 Raikiri",
+      "description": "Kakashi. Slate and fog, wide spacing, a single cyan cut under the focus.",
+      "themeVersion": "1.0.0",
+      "url": "https://raw.githubusercontent.com/Chrisstilez/tv-theme-shinobi/main/releases/shinobi-kakashi/1.0.0/cytv-theme.json",
+      "previewUrl": "https://raw.githubusercontent.com/Chrisstilez/tv-theme-shinobi/main/releases/shinobi-kakashi/1.0.0/assets/preview.jpg"
+    }
+  ]
+}
