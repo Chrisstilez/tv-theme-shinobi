@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "themeApiVersion": 1,
+  "id": "github:chrisstilez/tv-theme-shinobi:shinobi-naruto",
+  "title": "Shinobi \u00b7 Kurama",
+  "description": "Naruto. A warm carousel dissolving between scenes, with a focus that flares.",
+  "author": {
+    "name": "Chrisstilez",
+    "url": "https://github.com/Chrisstilez"
+  },
+  "themeVersion": "3.0.0",
+  "layout": {
+    "preset": "scenic-grid",
+    "columns": 5,
+    "spacingScale": 1,
+    "textScale": 1,
+    "focusScale": 1.1,
+    "allowColumnOverride": false,
+    "ribbon": {
+      "left": 112,
+      "right": 112,
+      "bottom": 104,
+      "cardHeight": 140,
+      "gap": 26,
+      "skewDeg": 0,
+      "focusLift": 12,
+      "iconScale": 0.78,
+      "shortcuts": "header",
+      "edgeNavigation": "wrap",
+      "labels": "focused-above",
+      "showClock": true
+    }
+  },
+  "defaults": {
+    "wallpaperAssetId": "wallpaper",
+    "dim": 0.1,
+    "accent": "#FF9622"
+  },
+  "assets": [
+    {
+      "id": "wallpaper",
+      "mediaType": "image/jpeg",
+      "width": 1920,
+      "height": 1080,
+      "path": "assets/wallpaper.jpg",
+      "size": 208038,
+      "sha256": "caa9434141adef75e35c3adbd30a9082cdec9c76b40ca5512b074730bb576b63"
+    },
+    {
+      "id": "preview",
+      "mediaType": "image/jpeg",
+      "width": 960,
+      "height": 540,
+      "path": "assets/preview.jpg",
+      "size": 66137,
+      "sha256": "5528aa43a357b1d08c7cef32e04ef5ca59da980e87edb84aedac67770bbb69ff"
+    }
+  ],
+  "previewAssetId": "preview",
+  "rules": {
+    "path": "rules.json",
+    "size": 15537,
+    "sha256": "4ce2bd475f0c50edfd8c0abf19377adb209306dbaeb07a82c107f1f5a4ed94e1"
+  },
+  "license": {
+    "identifier": "LicenseRef-Personal-Fan-Theme",
+    "textPath": "LICENSE.txt",
+    "creditsPath": "CREDITS.txt"
+  },
+  "source": {
+    "repository": "https://github.com/Chrisstilez/tv-theme-shinobi",
+    "commit": "a92626ad4493d36394894c3fe2a8648e7c157263"
+  },
+  "requires": {
+    "minimumHomeVersion": "1.7.0",
+    "capabilities": [
+      "ribbon-layout-v1",
+      "modern-icon-css-v1",
+      "video-wallpaper-v1"
+    ]
+  },
+  "documents": [
+    {
+      "path": "LICENSE.txt",
+      "size": 1206,
+      "sha256": "642920857e8a808578db1929c056dd86c5f2491c14572ef5a247bfbf0cdec0dd"
+    },
+    {
+      "path": "CREDITS.txt",
+      "size": 2385,
+      "sha256": "0a01ee8b942027c0d4600488858e5480b2b5f8370303b20ec791e9a1e9c71a34"
+    }
+  ],
+  "wallpaperVideo": {
+    "variants": [
+      {
+        "quality": "4k",
+        "mediaType": "video/mp4",
+        "width": 3840,
+        "height": 2160,
+        "path": "assets/wallpaper-4k.mp4",
+        "size": 11175495,
+        "sha256": "5a1b3df6d09712c786a2b4fbbf25a84660165856a914e7307f995101378ed586"
+      }
+    ]
+  }
+}

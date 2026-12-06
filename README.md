@@ -1,15 +1,15 @@
 # Shinobi — a dark theme family for Clean Your TV (LG webOS)
 
 Five co-installable themes for [Clean Your TV](https://github.com/Razdva122/clean-your-tv-lg-webos).
-Each one is a **living wallpaper**: a 20-second seamless loop that drifts
-slowly across the artwork, with a still as the fallback.
+Each one is a **carousel**: four or five images that hold, dissolve into the
+next, and loop back into the first, with a still as the fallback.
 
 | Variant | Who | Focus behaviour | Layout |
 |---|---|---|---|
-| **Kurama** | Naruto | flares — amber ring and a soft bloom | ribbon |
-| **Chidori** | Sasuke | snaps — one hard pixel, no glow, 90 ms | ribbon, skewed −8° |
-| **Genjutsu** | Itachi | recedes — the card veils itself, crimson hairline | scenic-grid |
-| **Raikiri** | Kakashi | cuts — a cyan glow offset below the card | ribbon |
+| **Kurama** | Naruto | flares — amber ring and a soft bloom | ribbon · 4 images |
+| **Chidori** | Sasuke | snaps — one hard pixel, no glow, 90 ms | ribbon, skewed −8° · 5 images |
+| **Genjutsu** | Itachi | recedes — the card veils itself, crimson hairline | scenic-grid · 5 images |
+| **Raikiri** | Kakashi | cuts — a cyan glow offset below the card | ribbon · 5 images |
 | **Genjutsu (Classic)** | Itachi | the launcher's own glide and card zoom | dock-grid + classic motion |
 
 The first four drop all tile chrome and scale application marks up so the
@@ -30,7 +30,7 @@ To install one on its own, the launcher requires a **commit-pinned** raw
 URL — a 40-character commit SHA, never a branch name like `main`:
 
 ```
-https://raw.githubusercontent.com/Chrisstilez/tv-theme-shinobi/<40-char-commit-sha>/releases/<variant>/2.0.0/cytv-theme.json
+https://raw.githubusercontent.com/Chrisstilez/tv-theme-shinobi/<40-char-commit-sha>/releases/<variant>/3.0.0/cytv-theme.json
 ```
 
 Variants: `shinobi-naruto`, `shinobi-sasuke`, `shinobi-itachi`,
@@ -40,12 +40,17 @@ Variants: `shinobi-naruto`, `shinobi-sasuke`, `shinobi-itachi`,
 
 * **Stills are 1920×1080, video is 4K.** Some webOS builds reject
   3840×2160 *still* images with `Theme image dimensions mismatch` while
-  accepting 4K video happily. Genjutsu ships a 1080p loop because its
-  source artwork is 1080p; upscaling it would only waste bitrate.
-* **The loops are seamless by construction.** A constant-size crop pans
-  across a 12 % larger frame on cosines at 1× and 2× the period, both of
-  which return to zero at `t=0` and `t=T`, so the last frame equals the
-  first. No cut, no reverse-and-concatenate.
+  accepting 4K video happily. Every carousel is encoded at 4K because that
+  carries a 12 MiB budget rather than 4 MiB, and dissolves are expensive.
+* **The loops are seamless by construction.** The chain runs
+  `img1 → img2 → … → imgN → img1`, and the output is cut at the exact frame
+  the final dissolve completes, so playback restarts on a clean `img1` and
+  every image gets equal time. Measured first-to-last frame PSNR is 44–47 dB,
+  i.e. codec noise rather than a content jump.
+* **Keep the HEAD commit small.** The bare repository URL makes the launcher
+  resolve HEAD through `api.github.com/repos/O/R/commits/HEAD` under a 64 KiB
+  cap, and that response embeds a per-file patch list. A commit touching ~56
+  files returned 134 KB and broke the one-URL install.
 * **Focus-frame shadows are single-layer and tight.** The upstream docs
   warn that a blurred shadow on a part that repaints every keypress costs
   roughly two frames per press on a 4K panel.
@@ -54,8 +59,8 @@ Variants: `shinobi-naruto`, `shinobi-sasuke`, `shinobi-itachi`,
 
 ## Reproducing
 
-`source/grade.py` crops and colour-grades the originals, `source/build-video.py`
-builds the loops, and `source/build.py` emits and validates the descriptors
+`source/grade.py` crops and colour-grades the originals, `source/carousel.py` grades every frame and
+builds the carousels, and `source/build.py` emits and validates the descriptors
 against the Theme API v1 contract. `source/make-art.py` renders the original
 abstract wallpapers shipped in 1.x.
 

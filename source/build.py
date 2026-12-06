@@ -11,7 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ART  = os.path.join(HERE, "final")
 REPO = os.path.join(HERE, "repo")
 OWNER, REPONAME = "Chrisstilez", "tv-theme-shinobi"
-VERSION = "2.0.0"
+VERSION = "3.0.0"
 
 # ---------------------------------------------------------------- encoders
 def rgba(r, g, b, a=1.0):   return {"type": "color", "rgba": [r, g, b, a]}
@@ -241,7 +241,7 @@ def ribbon(bottom, card_h, gap, skew, lift, icon_scale):
 THEMES = [
  dict(slug="shinobi-naruto", art="naruto",
       title="Shinobi · Kurama",
-      blurb="Naruto. Ember light from below, warm marks, a focus that flares.",
+      blurb="Naruto. A warm carousel dissolving between scenes, with a focus that flares.",
       ground="#0B0907", scrim="#070504", scrim_a=0.58, panel="#15100B", row="#1C150E",
       ink="#FBF3E6", dim_ink="#A8927A", faint="#6B5A46", accent="#FF9622",
       label_on="#FFD9A3",
@@ -263,7 +263,7 @@ THEMES = [
 
  dict(slug="shinobi-sasuke", art="sasuke",
       title="Shinobi · Chidori",
-      blurb="Sasuke. Cold violet dark, a hard one-pixel edge, no glow. It snaps.",
+      blurb="Sasuke. A cold carousel, a hard one-pixel edge, no glow. It snaps.",
       ground="#06070B", scrim="#04050A", scrim_a=0.60, panel="#0D0F16", row="#141723",
       ink="#EAF1F8", dim_ink="#6E7E93", faint="#44506A", accent="#A8DBFF",
       label_on="#A8DBFF",
@@ -285,7 +285,7 @@ THEMES = [
 
  dict(slug="shinobi-itachi", art="itachi",
       title="Shinobi · Genjutsu",
-      blurb="Itachi. Crimson haze on black. Focus is marked by everything else receding.",
+      blurb="Itachi. Five crimson scenes dissolving on black. Focus recedes rather than lights.",
       ground="#040203", scrim="#030102", scrim_a=0.52, panel="#0D0608", row="#140A0C",
       ink="#FFFFFF", dim_ink="#8A7B7E", faint="#5A4A4D", accent="#A3132A",
       label_on="#E8DEE0",
@@ -307,7 +307,7 @@ THEMES = [
 
  dict(slug="shinobi-kakashi", art="kakashi",
       title="Shinobi · Raikiri",
-      blurb="Kakashi. Slate and fog, wide spacing, a single cyan cut under the focus.",
+      blurb="Kakashi. A cool carousel, wide spacing, a single cyan cut under the focus.",
       ground="#0A0C0E", scrim="#06080A", scrim_a=0.56, panel="#101417", row="#171C21",
       ink="#E6EDF2", dim_ink="#8795A1", faint="#4E5B66", accent="#5FE3F0",
       label_on="#9BEEF7",
@@ -331,10 +331,10 @@ THEMES = [
 # Each theme ships a 20s seamless loop as the living wallpaper, with the
 # still as the fallback the launcher shows before the video is verified.
 VIDEO = {
-    "shinobi-naruto":  ("naruto-4k.mp4",     "4k",    3840, 2160),
-    "shinobi-sasuke":  ("sasuke-4k.mp4",     "4k",    3840, 2160),
-    "shinobi-kakashi": ("kakashi-4k.mp4",    "4k",    3840, 2160),
-    "shinobi-itachi":  ("itachi-1080p.mp4",  "1080p", 1920, 1080),
+    "shinobi-naruto":  ("naruto-carousel-4k.mp4",  "4k", 3840, 2160),
+    "shinobi-sasuke":  ("sasuke-carousel-4k.mp4",  "4k", 3840, 2160),
+    "shinobi-kakashi": ("kakashi-carousel-4k.mp4", "4k", 3840, 2160),
+    "shinobi-itachi":  ("itachi-carousel-4k.mp4",  "4k", 3840, 2160),
 }
 for _t in THEMES:
     _v = VIDEO.get(_t["slug"])
@@ -348,10 +348,10 @@ _classic = dict(THEMES[2])
 _classic.update(
     slug="shinobi-itachi-classic",
     title="Shinobi \u00b7 Genjutsu (Classic)",
-    blurb="Itachi, with the launcher's own glide and card-zoom motion instead "
-          "of floating marks.",
+    blurb="The Itachi carousel, with the launcher's own glide and card-zoom "
+          "motion instead of floating marks.",
     classic=True, use_ribbon=False, ribbon=None,
-    video=dict(file="itachi-1080p.mp4", quality="1080p", w=1920, h=1080))
+    video=dict(file="itachi-carousel-4k.mp4", quality="4k", w=3840, h=2160))
 THEMES.append(_classic)
 
 # ---------------------------------------------------------------- validation
@@ -480,15 +480,12 @@ Wallpaper artwork -- THIRD PARTY
 Sourced from wallhaven.cc. Each entry links the page the file came from,
 where the uploader and any artist attribution are recorded. Every image was
 cropped to 16:9, colour-graded for a television launcher (the lower band is
-darkened so white application marks stay legible) and animated into a
-20-second seamless loop. Copyright remains with the original artists.
+darkened so white application marks stay legible) and assembled into a
+seamless crossfade carousel. Copyright remains with the original artists.
 
-  shinobi-naruto   "Kurama"    https://wallhaven.cc/w/e7my2w
-  shinobi-sasuke   "Chidori"   https://wallhaven.cc/w/zmrmdo
-  shinobi-itachi   "Genjutsu"  https://wallhaven.cc/w/kx3l21
-  shinobi-kakashi  "Raikiri"   https://wallhaven.cc/w/j3xmyq
+__SOURCES__
 
-The Classic variant reuses the Genjutsu artwork.
+The Classic variant reuses the Genjutsu carousel.
 
 Stylesheets, grading and motion
 -------------------------------
@@ -515,6 +512,22 @@ Clean Your TV by Razdva122 -- https://github.com/Razdva122/clean-your-tv-lg-webo
 The monochrome application-mark filter technique follows the approach used
 in that project's own Itachi theme, under its MIT licence.
 """
+
+
+def credits_text():
+    """CREDITS must list every image actually shipped, not a stale handful."""
+    names = {"naruto": 'shinobi-naruto   "Kurama"  ',
+             "sasuke": 'shinobi-sasuke   "Chidori" ',
+             "itachi": 'shinobi-itachi   "Genjutsu"',
+             "kakashi": 'shinobi-kakashi  "Raikiri" '}
+    sets = json.load(open(os.path.join(HERE, "wh", "car", "sets.json")))["sets"]
+    lines = []
+    for theme in ("naruto", "sasuke", "itachi", "kakashi"):
+        lines.append(f"  {names[theme]}")
+        for i in sets[theme]:
+            lines.append(f"      https://wallhaven.cc/w/{i}")
+        lines.append("")
+    return CREDITS.replace("__SOURCES__", "\n".join(lines).rstrip())
 
 
 def main():
@@ -545,7 +558,7 @@ def main():
                         os.path.join(d, rel))
             vid = {"rel": rel, "quality": v["quality"], "w": v["w"], "h": v["h"]}
 
-        for fn, body in (("LICENSE.txt", LICENSE), ("CREDITS.txt", CREDITS)):
+        for fn, body in (("LICENSE.txt", LICENSE), ("CREDITS.txt", credits_text())):
             with open(os.path.join(d, fn), "w") as f:
                 f.write(body)
 

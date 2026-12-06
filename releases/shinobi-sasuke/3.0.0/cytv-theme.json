@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "themeApiVersion": 1,
+  "id": "github:chrisstilez/tv-theme-shinobi:shinobi-sasuke",
+  "title": "Shinobi \u00b7 Chidori",
+  "description": "Sasuke. A cold carousel, a hard one-pixel edge, no glow. It snaps.",
+  "author": {
+    "name": "Chrisstilez",
+    "url": "https://github.com/Chrisstilez"
+  },
+  "themeVersion": "3.0.0",
+  "layout": {
+    "preset": "scenic-grid",
+    "columns": 5,
+    "spacingScale": 1,
+    "textScale": 1,
+    "focusScale": 1.1,
+    "allowColumnOverride": false,
+    "ribbon": {
+      "left": 112,
+      "right": 112,
+      "bottom": 112,
+      "cardHeight": 132,
+      "gap": 20,
+      "skewDeg": -8,
+      "focusLift": 0,
+      "iconScale": 0.8,
+      "shortcuts": "header",
+      "edgeNavigation": "wrap",
+      "labels": "focused-above",
+      "showClock": true
+    }
+  },
+  "defaults": {
+    "wallpaperAssetId": "wallpaper",
+    "dim": 0.08,
+    "accent": "#A8DBFF"
+  },
+  "assets": [
+    {
+      "id": "wallpaper",
+      "mediaType": "image/jpeg",
+      "width": 1920,
+      "height": 1080,
+      "path": "assets/wallpaper.jpg",
+      "size": 148845,
+      "sha256": "e357b31a10fad71f5bd5f82f7e1fba3bc49f6f7ac331200d94efd2ff7f606aef"
+    },
+    {
+      "id": "preview",
+      "mediaType": "image/jpeg",
+      "width": 960,
+      "height": 540,
+      "path": "assets/preview.jpg",
+      "size": 50285,
+      "sha256": "37eac98607c56df3c915114a520f1ba32c54ddc0f5d3b7cda25ff7cfc49e36e0"
+    }
+  ],
+  "previewAssetId": "preview",
+  "rules": {
+    "path": "rules.json",
+    "size": 15504,
+    "sha256": "bef6027ce0bc0f303d62b7b04153b279c667203f404eb9e0f131338556162aa3"
+  },
+  "license": {
+    "identifier": "LicenseRef-Personal-Fan-Theme",
+    "textPath": "LICENSE.txt",
+    "creditsPath": "CREDITS.txt"
+  },
+  "source": {
+    "repository": "https://github.com/Chrisstilez/tv-theme-shinobi",
+    "commit": "a92626ad4493d36394894c3fe2a8648e7c157263"
+  },
+  "requires": {
+    "minimumHomeVersion": "1.7.0",
+    "capabilities": [
+      "ribbon-layout-v1",
+      "modern-icon-css-v1",
+      "video-wallpaper-v1"
+    ]
+  },
+  "documents": [
+    {
+      "path": "LICENSE.txt",
+      "size": 1206,
+      "sha256": "642920857e8a808578db1929c056dd86c5f2491c14572ef5a247bfbf0cdec0dd"
+    },
+    {
+      "path": "CREDITS.txt",
+      "size": 2385,
+      "sha256": "0a01ee8b942027c0d4600488858e5480b2b5f8370303b20ec791e9a1e9c71a34"
+    }
+  ],
+  "wallpaperVideo": {
+    "variants": [
+      {
+        "quality": "4k",
+        "mediaType": "video/mp4",
+        "width": 3840,
+        "height": 2160,
+        "path": "assets/wallpaper-4k.mp4",
+        "size": 10996277,
+        "sha256": "679415fe2202add1667b920e1e3142f1de6737af942470e7a6bf9f311777ed50"
+      }
+    ]
+  }
+}
