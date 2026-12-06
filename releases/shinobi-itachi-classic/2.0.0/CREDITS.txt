@@ -1,0 +1,42 @@
+CREDITS -- Shinobi theme family
+================================
+
+Wallpaper artwork -- THIRD PARTY
+--------------------------------
+Sourced from wallhaven.cc. Each entry links the page the file came from,
+where the uploader and any artist attribution are recorded. Every image was
+cropped to 16:9, colour-graded for a television launcher (the lower band is
+darkened so white application marks stay legible) and animated into a
+20-second seamless loop. Copyright remains with the original artists.
+
+  shinobi-naruto   "Kurama"    https://wallhaven.cc/w/e7my2w
+  shinobi-sasuke   "Chidori"   https://wallhaven.cc/w/zmrmdo
+  shinobi-itachi   "Genjutsu"  https://wallhaven.cc/w/kx3l21
+  shinobi-kakashi  "Raikiri"   https://wallhaven.cc/w/j3xmyq
+
+The Classic variant reuses the Genjutsu artwork.
+
+Stylesheets, grading and motion
+-------------------------------
+Original work by Chrisstilez, authored against the published Clean Your TV
+Theme API v1 contract. The grading and loop pipeline is in source/ and is
+reproducible from the linked originals.
+
+Application logos
+-----------------
+Logos on the home screen are the TV's own installed application images. The
+theme applies CSS filters to them at display time; the original image
+sources are never modified or redistributed.
+
+Affiliation
+-----------
+Unofficial, non-commercial fan tribute. The variant names reference
+characters from the NARUTO series. Not affiliated with, endorsed by or
+sponsored by Masashi Kishimoto, Shueisha, TV Tokyo, Studio Pierrot, VIZ
+Media or any related entity. All trade marks belong to their owners.
+
+Prior art
+---------
+Clean Your TV by Razdva122 -- https://github.com/Razdva122/clean-your-tv-lg-webos
+The monochrome application-mark filter technique follows the approach used
+in that project's own Itachi theme, under its MIT licence.

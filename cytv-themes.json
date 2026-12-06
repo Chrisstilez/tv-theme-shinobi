@@ -5,30 +5,37 @@
     {
       "id": "github:chrisstilez/tv-theme-shinobi:shinobi-naruto",
       "title": "Shinobi \u00b7 Kurama",
-      "themeVersion": "1.0.0",
-      "path": "releases/shinobi-naruto/1.0.0/cytv-theme.json",
-      "sha256": "d55e3f1e83c84aeea25e6f19755edb615c6ce2fd9b16b50b3720729962fe0d29"
+      "themeVersion": "2.0.0",
+      "path": "releases/shinobi-naruto/2.0.0/cytv-theme.json",
+      "sha256": "96face505b6605a8daf11c223f0e1aeae9e6367a8bc52e6d2cc47ead6e332cca"
     },
     {
       "id": "github:chrisstilez/tv-theme-shinobi:shinobi-sasuke",
       "title": "Shinobi \u00b7 Chidori",
-      "themeVersion": "1.0.0",
-      "path": "releases/shinobi-sasuke/1.0.0/cytv-theme.json",
-      "sha256": "db4a2f840f44efefbc90c41a4aff4f0b5d4558e9fedf83ee57556122429a0f0c"
+      "themeVersion": "2.0.0",
+      "path": "releases/shinobi-sasuke/2.0.0/cytv-theme.json",
+      "sha256": "4bb32d455aeedb476d1431a4f67b1202cd8a3e81f1eb218908d2d144ca4fabaa"
     },
     {
       "id": "github:chrisstilez/tv-theme-shinobi:shinobi-itachi",
       "title": "Shinobi \u00b7 Genjutsu",
-      "themeVersion": "1.0.0",
-      "path": "releases/shinobi-itachi/1.0.0/cytv-theme.json",
-      "sha256": "59a2e4a126d70f4d0650ad65db4d3c25b1d9e62616cf543a40eb7769aba7c333"
+      "themeVersion": "2.0.0",
+      "path": "releases/shinobi-itachi/2.0.0/cytv-theme.json",
+      "sha256": "469da84e6ec10746d02b3a43da8804d6b6436473245cb731ea5cf3865c0d7844"
     },
     {
       "id": "github:chrisstilez/tv-theme-shinobi:shinobi-kakashi",
       "title": "Shinobi \u00b7 Raikiri",
-      "themeVersion": "1.0.0",
-      "path": "releases/shinobi-kakashi/1.0.0/cytv-theme.json",
-      "sha256": "0c808cdf865ce07b096ea8f8c419fb068692e3da9f406dfd08911c5fcfa08771"
+      "themeVersion": "2.0.0",
+      "path": "releases/shinobi-kakashi/2.0.0/cytv-theme.json",
+      "sha256": "cdcc7b6b0f923e736fa97778f0c9c2bdb8293ed03ee2dad00bf7e5724b9500bb"
+    },
+    {
+      "id": "github:chrisstilez/tv-theme-shinobi:shinobi-itachi-classic",
+      "title": "Shinobi \u00b7 Genjutsu (Classic)",
+      "themeVersion": "2.0.0",
+      "path": "releases/shinobi-itachi-classic/2.0.0/cytv-theme.json",
+      "sha256": "3c0c1f10d9701173f61e1bdfcc7ddd341c79ab20fa199f7ae34a8849c52bdeb3"
     }
   ]
 }

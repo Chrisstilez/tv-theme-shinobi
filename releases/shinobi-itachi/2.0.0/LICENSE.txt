@@ -1,0 +1,25 @@
+Shinobi theme family for Clean Your TV (LG webOS)
+
+This is a personal, non-commercial fan theme. It is not a single-licence
+work, and it is not offered under an open licence. Read it as two parts.
+
+1. THE THEME CODE
+   The stylesheets, descriptors and build scripts are the work of
+   Chrisstilez and may be reused under CC BY-SA 4.0:
+   https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+2. THE WALLPAPER ARTWORK AND THE LOOPS DERIVED FROM IT
+   NOT covered by the above. Each wallpaper is third-party fan artwork
+   obtained from wallhaven.cc, re-cropped, colour-graded and animated into
+   a short loop for this theme. Copyright remains with the original
+   artists. They are included here for personal use on the author's own
+   television, on the same footing as the fan themes already published by
+   the Clean Your TV project.
+
+   No permission is granted to redistribute the artwork. If you are an
+   artist and recognise your work here, open an issue on the repository
+   and it will be removed.
+
+NARUTO and its characters are the property of Masashi Kishimoto, Shueisha,
+TV Tokyo, Studio Pierrot and VIZ Media. This package is not affiliated
+with, endorsed by or sponsored by any of them.

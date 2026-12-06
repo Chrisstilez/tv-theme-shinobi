@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "themeApiVersion": 1,
+  "id": "github:chrisstilez/tv-theme-shinobi:shinobi-kakashi",
+  "title": "Shinobi \u00b7 Raikiri",
+  "description": "Kakashi. Slate and fog, wide spacing, a single cyan cut under the focus.",
+  "author": {
+    "name": "Chrisstilez",
+    "url": "https://github.com/Chrisstilez"
+  },
+  "themeVersion": "2.0.0",
+  "layout": {
+    "preset": "scenic-grid",
+    "columns": 5,
+    "spacingScale": 1,
+    "textScale": 1,
+    "focusScale": 1.1,
+    "allowColumnOverride": false,
+    "ribbon": {
+      "left": 112,
+      "right": 112,
+      "bottom": 88,
+      "cardHeight": 128,
+      "gap": 30,
+      "skewDeg": 0,
+      "focusLift": 6,
+      "iconScale": 0.72,
+      "shortcuts": "header",
+      "edgeNavigation": "wrap",
+      "labels": "focused-above",
+      "showClock": true
+    }
+  },
+  "defaults": {
+    "wallpaperAssetId": "wallpaper",
+    "dim": 0.14,
+    "accent": "#5FE3F0"
+  },
+  "assets": [
+    {
+      "id": "wallpaper",
+      "mediaType": "image/jpeg",
+      "width": 1920,
+      "height": 1080,
+      "path": "assets/wallpaper.jpg",
+      "size": 192023,
+      "sha256": "cfcc3a6364831d8a7948c358f4239e1ae1682b7e78384ee642a592886a507b52"
+    },
+    {
+      "id": "preview",
+      "mediaType": "image/jpeg",
+      "width": 960,
+      "height": 540,
+      "path": "assets/preview.jpg",
+      "size": 66900,
+      "sha256": "9e3dbda4d673533968606be2e08e71149956766abb0ca1546396b3ae01dde084"
+    }
+  ],
+  "previewAssetId": "preview",
+  "rules": {
+    "path": "rules.json",
+    "size": 15485,
+    "sha256": "a3f8b874784f94ef2f5b855c3d20eaf06f9d788295cc6641dc3ee4021cd89c28"
+  },
+  "license": {
+    "identifier": "LicenseRef-Personal-Fan-Theme",
+    "textPath": "LICENSE.txt",
+    "creditsPath": "CREDITS.txt"
+  },
+  "source": {
+    "repository": "https://github.com/Chrisstilez/tv-theme-shinobi"
+  },
+  "requires": {
+    "minimumHomeVersion": "1.7.0",
+    "capabilities": [
+      "ribbon-layout-v1",
+      "modern-icon-css-v1",
+      "video-wallpaper-v1"
+    ]
+  },
+  "documents": [
+    {
+      "path": "LICENSE.txt",
+      "size": 1206,
+      "sha256": "642920857e8a808578db1929c056dd86c5f2491c14572ef5a247bfbf0cdec0dd"
+    },
+    {
+      "path": "CREDITS.txt",
+      "size": 1816,
+      "sha256": "d545715db42ec7e1aa18d37a67a403431f2253aede27786b42e1623dff04cded"
+    }
+  ],
+  "wallpaperVideo": {
+    "variants": [
+      {
+        "quality": "4k",
+        "mediaType": "video/mp4",
+        "width": 3840,
+        "height": 2160,
+        "path": "assets/wallpaper-4k.mp4",
+        "size": 10616541,
+        "sha256": "320f4bd7ae6b097d9fad0e600ed05dd2f2be80889f652368526f44d3f49eb511"
+      }
+    ]
+  }
+}

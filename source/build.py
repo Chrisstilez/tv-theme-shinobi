@@ -8,10 +8,10 @@ from themes already accepted by the TV.
 import hashlib, json, os, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ART  = os.path.join(HERE, "art")
+ART  = os.path.join(HERE, "final")
 REPO = os.path.join(HERE, "repo")
 OWNER, REPONAME = "Chrisstilez", "tv-theme-shinobi"
-VERSION = "1.0.0"
+VERSION = "2.0.0"
 
 # ---------------------------------------------------------------- encoders
 def rgba(r, g, b, a=1.0):   return {"type": "color", "rgba": [r, g, b, a]}
@@ -205,6 +205,28 @@ def build_rules(t):
     R.append(rule(sel("input-status"), [("color", hexc(faint))]))
     R.append(rule(sel(("input-status", ("connected",))), [("color", hexc(acc))]))
     R.append(rule(sel(("input-status", ("disconnected",))), [("color", hexc(faint, 0.55))]))
+
+    if t.get("classic"):
+        # Under classic-motion-v1 the engine owns the motion on these parts and
+        # rejects an author transition on any of them. Decorative icon scale and
+        # the card isolation/overflow pair need scenic-grid, which classic is not.
+        ENGINE_OWNED = {"card", "focus", "label", "shortcut", "input-tile"}
+        out = []
+        for r in R:
+            last = r["selector"][-1]["part"]
+            parts = {tok["part"] for tok in r["selector"]}
+            if any(d["value"].get("type") == "scale" for d in r["declarations"]):
+                continue
+            if last == "card" and len(r["declarations"]) == 1 and \
+               r["declarations"][0]["property"] in ("overflow", "isolation"):
+                continue
+            if parts & ENGINE_OWNED:
+                r = dict(r, declarations=[d for d in r["declarations"]
+                                          if d["property"] != "transition"])
+                if not r["declarations"]:
+                    continue
+            out.append(r)
+        R = out
     return R
 
 
@@ -306,6 +328,32 @@ THEMES = [
       dim=0.14, ribbon=ribbon(88, 128, 30, 0, 6, 0.72), use_ribbon=True),
 ]
 
+# Each theme ships a 20s seamless loop as the living wallpaper, with the
+# still as the fallback the launcher shows before the video is verified.
+VIDEO = {
+    "shinobi-naruto":  ("naruto-4k.mp4",     "4k",    3840, 2160),
+    "shinobi-sasuke":  ("sasuke-4k.mp4",     "4k",    3840, 2160),
+    "shinobi-kakashi": ("kakashi-4k.mp4",    "4k",    3840, 2160),
+    "shinobi-itachi":  ("itachi-1080p.mp4",  "1080p", 1920, 1080),
+}
+for _t in THEMES:
+    _v = VIDEO.get(_t["slug"])
+    if _v:
+        _t["video"] = dict(file=_v[0], quality=_v[1], w=_v[2], h=_v[3])
+
+# Classic motion is a different trade, not a video feature: the engine drives
+# the row glide, edge bump and card zoom, but it needs dock-grid, so the
+# floating oversized marks and the per-theme focus timing both go away.
+_classic = dict(THEMES[2])
+_classic.update(
+    slug="shinobi-itachi-classic",
+    title="Shinobi \u00b7 Genjutsu (Classic)",
+    blurb="Itachi, with the launcher's own glide and card-zoom motion instead "
+          "of floating marks.",
+    classic=True, use_ribbon=False, ribbon=None,
+    video=dict(file="itachi-1080p.mp4", quality="1080p", w=1920, h=1080))
+THEMES.append(_classic)
+
 # ---------------------------------------------------------------- validation
 LIM = dict(rules=512, declarations=4096, bundleBytes=131072, descriptorBytes=65536,
            assetBytes=2097152, totalAssetBytes=6291456, assets=16)
@@ -398,53 +446,68 @@ def validate(name, rules_doc, descriptor):
 
 # ---------------------------------------------------------------- emit
 LICENSE = """Shinobi theme family for Clean Your TV (LG webOS)
-Copyright (c) 2026 Chrisstilez
 
-Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
-Full text: https://creativecommons.org/licenses/by-sa/4.0/legalcode
+This is a personal, non-commercial fan theme. It is not a single-licence
+work, and it is not offered under an open licence. Read it as two parts.
 
-You are free to share and adapt this work for any purpose, including
-commercially, provided you give appropriate credit and distribute your
-contributions under the same licence.
+1. THE THEME CODE
+   The stylesheets, descriptors and build scripts are the work of
+   Chrisstilez and may be reused under CC BY-SA 4.0:
+   https://creativecommons.org/licenses/by-sa/4.0/legalcode
 
-This licence covers the material in this package only: the original
-wallpaper artwork and the theme stylesheets. It grants no rights in any
-third party's trade marks, characters or artwork.
+2. THE WALLPAPER ARTWORK AND THE LOOPS DERIVED FROM IT
+   NOT covered by the above. Each wallpaper is third-party fan artwork
+   obtained from wallhaven.cc, re-cropped, colour-graded and animated into
+   a short loop for this theme. Copyright remains with the original
+   artists. They are included here for personal use on the author's own
+   television, on the same footing as the fan themes already published by
+   the Clean Your TV project.
+
+   No permission is granted to redistribute the artwork. If you are an
+   artist and recognise your work here, open an issue on the repository
+   and it will be removed.
+
+NARUTO and its characters are the property of Masashi Kishimoto, Shueisha,
+TV Tokyo, Studio Pierrot and VIZ Media. This package is not affiliated
+with, endorsed by or sponsored by any of them.
 """
 
 CREDITS = """CREDITS -- Shinobi theme family
 ================================
 
-Wallpaper artwork
------------------
-Original work by Chrisstilez, generated as layered CSS gradients and SVG
-and rendered at 1920x1080. No third-party images, photographs, screen
-captures or character artwork are included in this package.
+Wallpaper artwork -- THIRD PARTY
+--------------------------------
+Sourced from wallhaven.cc. Each entry links the page the file came from,
+where the uploader and any artist attribution are recorded. Every image was
+cropped to 16:9, colour-graded for a television launcher (the lower band is
+darkened so white application marks stay legible) and animated into a
+20-second seamless loop. Copyright remains with the original artists.
 
-  shinobi-naruto   "Kurama"    ember field lit from below
-  shinobi-sasuke   "Chidori"   cold violet dark with a descending arc
-  shinobi-itachi   "Genjutsu"  crimson haze over near-black
-  shinobi-kakashi  "Raikiri"   slate fog cut by a single cyan line
+  shinobi-naruto   "Kurama"    https://wallhaven.cc/w/e7my2w
+  shinobi-sasuke   "Chidori"   https://wallhaven.cc/w/zmrmdo
+  shinobi-itachi   "Genjutsu"  https://wallhaven.cc/w/kx3l21
+  shinobi-kakashi  "Raikiri"   https://wallhaven.cc/w/j3xmyq
 
-Stylesheets
------------
+The Classic variant reuses the Genjutsu artwork.
+
+Stylesheets, grading and motion
+-------------------------------
 Original work by Chrisstilez, authored against the published Clean Your TV
-Theme API v1 contract.
+Theme API v1 contract. The grading and loop pipeline is in source/ and is
+reproducible from the linked originals.
 
 Application logos
 -----------------
-Logos shown on the home screen are the TV's own installed application
-images. The theme applies CSS filters to them at display time; the
-original image sources are never modified or redistributed.
+Logos on the home screen are the TV's own installed application images. The
+theme applies CSS filters to them at display time; the original image
+sources are never modified or redistributed.
 
 Affiliation
 -----------
-This is an unofficial, non-commercial fan tribute. The variant names are
-references to characters from the NARUTO series. This package contains no
-artwork, audio, footage, logos or other material from that series, and is
-not affiliated with, endorsed by or sponsored by Masashi Kishimoto,
-Shueisha, TV Tokyo, Studio Pierrot, VIZ Media or any related entity. All
-trade marks are the property of their respective owners.
+Unofficial, non-commercial fan tribute. The variant names reference
+characters from the NARUTO series. Not affiliated with, endorsed by or
+sponsored by Masashi Kishimoto, Shueisha, TV Tokyo, Studio Pierrot, VIZ
+Media or any related entity. All trade marks belong to their owners.
 
 Prior art
 ---------
@@ -474,6 +537,14 @@ def main():
                     os.path.join(d, "assets", "wallpaper.jpg"))
         shutil.copy(os.path.join(ART, f"{t['art']}-preview.jpg"),
                     os.path.join(d, "assets", "preview.jpg"))
+        vid = None
+        v = t.get("video")
+        if v:
+            rel = f"assets/wallpaper-{v['quality']}.mp4"
+            shutil.copy(os.path.join(HERE, "video", v["file"]),
+                        os.path.join(d, rel))
+            vid = {"rel": rel, "quality": v["quality"], "w": v["w"], "h": v["h"]}
+
         for fn, body in (("LICENSE.txt", LICENSE), ("CREDITS.txt", CREDITS)):
             with open(os.path.join(d, fn), "w") as f:
                 f.write(body)
@@ -483,12 +554,19 @@ def main():
         with open(rp, "w") as f:
             json.dump(rules_doc, f, separators=(",", ":"))
 
-        layout = {"preset": "scenic-grid", "columns": 5, "spacingScale": 1,
-                  "textScale": 1, "focusScale": 1.1, "allowColumnOverride": False}
-        caps = ["modern-icon-css-v1"]
-        if t["use_ribbon"]:
-            layout["ribbon"] = t["ribbon"]
-            caps.insert(0, "ribbon-layout-v1")
+        if t.get("classic"):
+            layout = {"preset": "dock-grid", "columns": 5, "spacingScale": 1,
+                      "textScale": 1, "focusScale": 1.1,
+                      "allowColumnOverride": False, "motion": "classic"}
+            caps = ["classic-motion-v1", "modern-icon-css-v1"]
+        else:
+            layout = {"preset": "scenic-grid", "columns": 5, "spacingScale": 1,
+                      "textScale": 1, "focusScale": 1.1,
+                      "allowColumnOverride": False}
+            caps = ["modern-icon-css-v1"]
+            if t["use_ribbon"]:
+                layout["ribbon"] = t["ribbon"]
+                caps.insert(0, "ribbon-layout-v1")
 
         def meta(rel):
             p = os.path.join(d, rel)
@@ -510,12 +588,18 @@ def main():
             ],
             "previewAssetId": "preview",
             "rules": meta("rules.json"),
-            "license": {"identifier": "CC-BY-SA-4.0", "textPath": "LICENSE.txt",
+            "license": {"identifier": "LicenseRef-Personal-Fan-Theme",
+                        "textPath": "LICENSE.txt",
                         "creditsPath": "CREDITS.txt"},
             "source": {"repository": f"https://github.com/{OWNER}/{REPONAME}"},
             "requires": {"minimumHomeVersion": "1.7.0", "capabilities": caps},
             "documents": [meta("LICENSE.txt"), meta("CREDITS.txt")],
         }
+        if vid:
+            desc["requires"]["capabilities"] = caps + ["video-wallpaper-v1"]
+            desc["wallpaperVideo"] = {"variants": [dict(
+                quality=vid["quality"], mediaType="video/mp4",
+                width=vid["w"], height=vid["h"], **meta(vid["rel"]))]}
         if commit:
             desc["source"]["commit"] = commit
 
@@ -531,6 +615,21 @@ def main():
         tot = sum(a["size"] for a in desc["assets"])
         if tot > LIM["totalAssetBytes"]:
             errs.append(f"assets total {tot}B > 6 MiB")
+        if vid:
+            vv = desc["wallpaperVideo"]["variants"][0]
+            cap = 12582912 if vv["quality"] == "4k" else 4194304
+            need = (3840, 2160) if vv["quality"] == "4k" else (1920, 1080)
+            if vv["size"] > cap:
+                errs.append(f"video {vv['size']}B > {cap}B for {vv['quality']}")
+            if (vv["width"], vv["height"]) != need:
+                errs.append(f"video {vv['width']}x{vv['height']} must be "
+                            f"{need[0]}x{need[1]} for {vv['quality']}")
+            if not vv["path"].endswith(".mp4"):
+                errs.append("video path must end .mp4")
+            if "video-wallpaper-v1" not in desc["requires"]["capabilities"]:
+                errs.append("wallpaperVideo without video-wallpaper-v1")
+            if desc["defaults"]["wallpaperAssetId"] is None:
+                errs.append("video requires a still wallpaperAssetId")
 
         with open(os.path.join(d, "cytv-theme.json"), "w") as f:
             f.write(blob + "\n")
@@ -546,7 +645,9 @@ def main():
         print(f"{flag} {slug:17} rules={len(rules_doc['rules']):3} "
               f"decls={sum(len(r['declarations']) for r in rules_doc['rules']):4} "
               f"bundle={os.path.getsize(rp):6}B desc={len(blob):5}B "
-              f"assets={tot:7}B ribbon={'y' if t['use_ribbon'] else 'n'}")
+              f"assets={tot:7}B "
+              f"{'classic' if t.get('classic') else ('ribbon ' if t['use_ribbon'] else 'scenic ')} "
+              f"video={(desc['wallpaperVideo']['variants'][0]['size'] if vid else 0):>9,}B")
         for e in errs:
             problems += 1
             print(f"      ! {e}")
