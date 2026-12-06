@@ -68,7 +68,8 @@
     "creditsPath": "CREDITS.txt"
   },
   "source": {
-    "repository": "https://github.com/Chrisstilez/tv-theme-shinobi"
+    "repository": "https://github.com/Chrisstilez/tv-theme-shinobi",
+    "commit": "01157e0f342872d80d49d5df085181235320ce2b"
   },
   "requires": {
     "minimumHomeVersion": "1.7.0",
