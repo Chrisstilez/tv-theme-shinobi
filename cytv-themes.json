@@ -7,35 +7,35 @@
       "title": "Shinobi \u00b7 Kurama",
       "themeVersion": "2.0.0",
       "path": "releases/shinobi-naruto/2.0.0/cytv-theme.json",
-      "sha256": "96face505b6605a8daf11c223f0e1aeae9e6367a8bc52e6d2cc47ead6e332cca"
+      "sha256": "f67d1387255416dcf02e1cdaf41390fa1b6c7ca6889ad4a96dcfd3a9a9389096"
     },
     {
       "id": "github:chrisstilez/tv-theme-shinobi:shinobi-sasuke",
       "title": "Shinobi \u00b7 Chidori",
       "themeVersion": "2.0.0",
       "path": "releases/shinobi-sasuke/2.0.0/cytv-theme.json",
-      "sha256": "4bb32d455aeedb476d1431a4f67b1202cd8a3e81f1eb218908d2d144ca4fabaa"
+      "sha256": "356a7ffcbf0b6a54c70b34c06dde551696224e2de6de8c40086a5cefed347044"
     },
     {
       "id": "github:chrisstilez/tv-theme-shinobi:shinobi-itachi",
       "title": "Shinobi \u00b7 Genjutsu",
       "themeVersion": "2.0.0",
       "path": "releases/shinobi-itachi/2.0.0/cytv-theme.json",
-      "sha256": "469da84e6ec10746d02b3a43da8804d6b6436473245cb731ea5cf3865c0d7844"
+      "sha256": "8339464c4797c19bedcbf1c20bfb1ac298eafed77afb82ad5488718ea11d94fc"
     },
     {
       "id": "github:chrisstilez/tv-theme-shinobi:shinobi-kakashi",
       "title": "Shinobi \u00b7 Raikiri",
       "themeVersion": "2.0.0",
       "path": "releases/shinobi-kakashi/2.0.0/cytv-theme.json",
-      "sha256": "cdcc7b6b0f923e736fa97778f0c9c2bdb8293ed03ee2dad00bf7e5724b9500bb"
+      "sha256": "9234c5e1683c6ff81ed96b7667a0145917c2be0e6971f6d8781654b649ec8add"
     },
     {
       "id": "github:chrisstilez/tv-theme-shinobi:shinobi-itachi-classic",
       "title": "Shinobi \u00b7 Genjutsu (Classic)",
       "themeVersion": "2.0.0",
       "path": "releases/shinobi-itachi-classic/2.0.0/cytv-theme.json",
-      "sha256": "3c0c1f10d9701173f61e1bdfcc7ddd341c79ab20fa199f7ae34a8849c52bdeb3"
+      "sha256": "2d2c40741843836bd0e47de71edaf3c9857efa26bc45219346dccf993318037e"
     }
   ]
 }

@@ -5,7 +5,7 @@ Four co-installable dark themes. Shared layout language, four temperaments.
 Every value encoding is taken from the published Theme API v1 contract and
 from themes already accepted by the TV.
 """
-import hashlib, json, os, shutil, subprocess, sys
+import hashlib, json, os, re, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ART  = os.path.join(HERE, "final")
@@ -603,7 +603,16 @@ def main():
         if commit:
             desc["source"]["commit"] = commit
 
+        # The launcher requires source = exactly {repository, commit} with a
+        # 40-hex commit, and rejects anything else as manifest-invalid.
         errs = validate(slug, rules_doc, desc)
+        if set(desc["source"]) != {"repository", "commit"}:
+            errs.append(f"source keys {sorted(desc['source'])} "
+                        "must be exactly repository + commit")
+        elif not re.fullmatch(r"[a-f0-9]{40}", desc["source"]["commit"] or ""):
+            errs.append("source.commit must be a 40-character hex sha")
+        if desc["id"].split(":")[1] != desc["source"]["repository"][19:].lower():
+            errs.append("id owner/repo must match source.repository")
         blob = json.dumps(desc, indent=2)
         if len(blob) > LIM["descriptorBytes"]:
             errs.append(f"descriptor {len(blob)}B > 65536")
